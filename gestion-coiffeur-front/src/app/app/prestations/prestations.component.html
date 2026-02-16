@@ -1,0 +1,81 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Prestations</h2>
+    <p class="subtitle">Gérer les prestations proposées par le salon</p>
+  </div>
+
+  <div class="layout">
+    <!-- Formulaire de création -->
+    <section class="card form-card">
+      <h3>Nouvelle prestation</h3>
+      <form (ngSubmit)="addPrestation()" #prestationForm="ngForm">
+        <div class="form-row">
+          <div class="form-field full">
+            <label>Libellé *</label>
+            <input type="text" name="libelle" [(ngModel)]="newPrestation.libelle" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Durée (minutes) *</label>
+            <input type="number" name="duree" [(ngModel)]="newPrestation.duree" required min="1" />
+          </div>
+          <div class="form-field">
+            <label>Tarif (€) *</label>
+            <input type="number" name="tarif" [(ngModel)]="newPrestation.tarif" required step="0.01" min="0.01" />
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit" [disabled]="prestationForm.invalid || isLoading">
+          Ajouter la prestation
+        </button>
+      </form>
+    </section>
+
+    <!-- Liste des prestations -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h3>Liste des prestations</h3>
+        <button class="btn ghost" type="button" (click)="loadPrestations()">
+          Rafraîchir
+        </button>
+      </div>
+
+      <div *ngIf="isLoading" class="info">
+        Chargement en cours...
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <table *ngIf="!isLoading && prestations.length" class="data-table">
+        <thead>
+          <tr>
+            <th>Libellé</th>
+            <th>Durée (min)</th>
+            <th>Tarif (€)</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of prestations">
+            <td>{{ p.libelle }}</td>
+            <td>{{ p.duree }}</td>
+            <td>{{ p.tarif | number:'1.2-2' }}</td>
+            <td class="actions-col">
+              <button class="btn danger small" type="button" (click)="deletePrestation(p)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!isLoading && !prestations.length" class="info">
+        Aucune prestation trouvée pour le moment.
+      </p>
+    </section>
+  </div>
+</div>

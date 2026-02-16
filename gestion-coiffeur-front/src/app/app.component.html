@@ -1,0 +1,21 @@
+<div class="shell">
+  <header class="shell-header">
+    <div class="brand">
+      <span class="brand-logo">✂️</span>
+      <div>
+        <h1>Gestion Coiffeur</h1>
+        <p>Tableau de bord du salon</p>
+      </div>
+    </div>
+    <nav class="shell-nav">
+      <a routerLink="/clients" routerLinkActive="active">Clients</a>
+      <a routerLink="/rendezvous" routerLinkActive="active">Rendez-vous</a>
+      <a routerLink="/prestations" routerLinkActive="active">Prestations</a>
+      <a routerLink="/paiement" routerLinkActive="active">Paiement</a>
+    </nav>
+  </header>
+
+  <main class="shell-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

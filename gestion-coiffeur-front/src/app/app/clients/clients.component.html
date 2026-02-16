@@ -1,0 +1,96 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Clients</h2>
+    <p class="subtitle">Gérer les clients du salon (création, listing, suppression)</p>
+  </div>
+
+  <div class="layout">
+    <!-- Formulaire de création -->
+    <section class="card form-card">
+      <h3>Nouveau client</h3>
+      <form (ngSubmit)="addClient()" #clientForm="ngForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Nom *</label>
+            <input type="text" name="nom" [(ngModel)]="newClient.nom" required />
+          </div>
+          <div class="form-field">
+            <label>Prénom *</label>
+            <input type="text" name="prenom" [(ngModel)]="newClient.prenom" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Téléphone *</label>
+            <input type="tel" name="telephone" [(ngModel)]="newClient.telephone" required />
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" name="email" [(ngModel)]="newClient.email" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full">
+            <label>Adresse</label>
+            <textarea name="adresse" rows="2" [(ngModel)]="newClient.adresse"></textarea>
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit" [disabled]="clientForm.invalid || isLoading">
+          Ajouter le client
+        </button>
+      </form>
+    </section>
+
+    <!-- Liste des clients -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h3>Liste des clients</h3>
+        <button class="btn ghost" type="button" (click)="loadClients()">
+          Rafraîchir
+        </button>
+      </div>
+
+      <div *ngIf="isLoading" class="info">
+        Chargement en cours...
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <table *ngIf="!isLoading && clients.length" class="data-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Adresse</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of clients">
+            <td>{{ c.nom }}</td>
+            <td>{{ c.prenom }}</td>
+            <td>{{ c.telephone }}</td>
+            <td>{{ c.email || '-' }}</td>
+            <td>{{ c.adresse || '-' }}</td>
+            <td class="actions-col">
+              <button class="btn danger small" type="button" (click)="deleteClient(c)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!isLoading && !clients.length" class="info">
+        Aucun client trouvé pour le moment.
+      </p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Paiements</h2>
+    <p class="subtitle">Suivre les paiements des rendez-vous</p>
+  </div>
+
+  <div class="layout">
+    <!-- Formulaire de création -->
+    <section class="card form-card">
+      <h3>Nouveau paiement</h3>
+      <form (ngSubmit)="addPaiement()" #paiementForm="ngForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Date *</label>
+            <input type="date" name="datePaiement" [(ngModel)]="newPaiement.datePaiement" required />
+          </div>
+          <div class="form-field">
+            <label>Montant (€) *</label>
+            <input type="number" name="montant" [(ngModel)]="newPaiement.montant" required min="0.01" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Mode de paiement *</label>
+            <input type="text" name="modePaiement" [(ngModel)]="newPaiement.modePaiement" required />
+          </div>
+          <div class="form-field">
+            <label>ID rendez-vous *</label>
+            <input type="number" name="idRdv" [(ngModel)]="newPaiement.idRdv" required min="1" />
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit" [disabled]="paiementForm.invalid || isLoading">
+          Ajouter le paiement
+        </button>
+      </form>
+    </section>
+
+    <!-- Liste des paiements -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h3>Liste des paiements</h3>
+        <button class="btn ghost" type="button" (click)="loadPaiements()">
+          Rafraîchir
+        </button>
+      </div>
+
+      <div *ngIf="isLoading" class="info">
+        Chargement en cours...
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <table *ngIf="!isLoading && paiements.length" class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Montant (€)</th>
+            <th>Mode</th>
+            <th>ID rendez-vous</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of paiements">
+            <td>{{ p.idPaiement }}</td>
+            <td>{{ p.datePaiement }}</td>
+            <td>{{ p.montant | number:'1.2-2' }}</td>
+            <td>{{ p.modePaiement }}</td>
+            <td>{{ p.rendezVous?.idRdv }}</td>
+            <td class="actions-col">
+              <button class="btn danger small" type="button" (click)="deletePaiement(p)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!isLoading && !paiements.length" class="info">
+        Aucun paiement enregistré pour le moment.
+      </p>
+    </section>
+  </div>
+</div>

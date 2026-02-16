@@ -1,0 +1,102 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Rendez-vous</h2>
+    <p class="subtitle">Planifier et gérer les rendez-vous</p>
+  </div>
+
+  <div class="layout">
+    <!-- Formulaire de création -->
+    <section class="card form-card">
+      <h3>Nouveau rendez-vous</h3>
+      <form (ngSubmit)="addRendezvous()" #rdvForm="ngForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Date *</label>
+            <input type="date" name="dateRdv" [(ngModel)]="newRdv.dateRdv" required />
+          </div>
+          <div class="form-field">
+            <label>Heure *</label>
+            <input type="time" name="heureRdv" [(ngModel)]="newRdv.heureRdv" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>ID client *</label>
+            <input type="number" name="clientId" [(ngModel)]="newRdv.clientId" required min="1" />
+          </div>
+          <div class="form-field">
+            <label>ID coiffeur *</label>
+            <input type="number" name="coiffeurId" [(ngModel)]="newRdv.coiffeurId" required min="1" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Type de lieu</label>
+            <input type="text" name="typeLieu" [(ngModel)]="newRdv.typeLieu" />
+          </div>
+          <div class="form-field full">
+            <label>Adresse (domicile)</label>
+            <textarea name="adresseDomicile" rows="2" [(ngModel)]="newRdv.adresseDomicile"></textarea>
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit" [disabled]="rdvForm.invalid || isLoading">
+          Ajouter le rendez-vous
+        </button>
+      </form>
+    </section>
+
+    <!-- Liste des rendez-vous -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h3>Liste des rendez-vous</h3>
+        <button class="btn ghost" type="button" (click)="loadRendezvous()">
+          Rafraîchir
+        </button>
+      </div>
+
+      <div *ngIf="isLoading" class="info">
+        Chargement en cours...
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <table *ngIf="!isLoading && rendezvousList.length" class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Heure</th>
+            <th>Client</th>
+            <th>Coiffeur</th>
+            <th>Type lieu</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of rendezvousList">
+            <td>{{ r.idRdv }}</td>
+            <td>{{ r.dateRdv }}</td>
+            <td>{{ r.heureRdv }}</td>
+            <td>{{ r.client?.idClient }}</td>
+            <td>{{ r.coiffeur?.idCoiffeur }}</td>
+            <td>{{ r.typeLieu || '-' }}</td>
+            <td class="actions-col">
+              <button class="btn danger small" type="button" (click)="deleteRendezvous(r)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!isLoading && !rendezvousList.length" class="info">
+        Aucun rendez-vous trouvé pour le moment.
+      </p>
+    </section>
+  </div>
+</div>
